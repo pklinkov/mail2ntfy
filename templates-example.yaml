@@ -1,0 +1,8 @@
+# Order-independent example using named captures:
+# - subject: "Login Detected"
+#   regex: '^(?=.*Benutzer &quot;(?P<user>[^&]*)&quot;)(?=.*IP-Adresse (?P<ip>[0-9.]+)).*$'
+#   replacement: 'User \g<user> logged in from \g<ip>'
+
+- subject: "User Login"
+  regex: '^.*Login: (?P<user>[^$ ]+)$'
+  replacement: "User \g<user> logged in"
