@@ -117,18 +117,9 @@ The template regex is applied only when the subject exactly matches `subject`.
 The first matching template is used.
 
 ## Docker
-
-The container entrypoint must execute the Python script directly so that the
-Python process receives SIGTERM. For example:
-
-```dockerfile
-FROM python:3
-
-WORKDIR /app
-COPY mail2ntfy.py templates.yaml ./
-RUN pip install requests PyYAML
-
-CMD ["python3", "mail2ntfy.py"]
+Build the image with
+```bash
+docker built -n mail2ntfy .
 ```
 
 Run it with environment variables:
@@ -142,3 +133,5 @@ docker run --rm \
   -e NTFY_TOKEN="ntfy-token" \
   mail2ntfy
 ```
+
+there is also an example [compose.yaml](compose.yaml)

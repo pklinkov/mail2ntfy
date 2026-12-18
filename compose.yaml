@@ -1,0 +1,6 @@
+services:
+  mail2ntfy:
+    image: ghcr.io/pklinkov/mail2ntfy:latest
+    env_file:
+      - .env
+    restart: unless-stopped
