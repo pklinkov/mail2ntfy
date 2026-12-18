@@ -1,8 +1,17 @@
 # mail2ntfy
 
 `mail2ntfy` monitors an IMAP inbox for unseen messages and publishes matching
-alerts to an ntfy topic. It uses IMAP IDLE to react to new mail without a fixed
-polling interval.
+alerts to an ntfy topic. It uses IMAP IDLE to react to new mail without a
+fixed polling interval.
+
+## But Why?
+- Because
+- Old router can only send smtp emails. So to integrate with Selfhosted ntfy and
+and to impose simple filtering and templating with regex there needed to be a middleware.
+- Test writing with AI
+- Fun to write
+
+## 
 
 ## Requirements
 
@@ -131,7 +140,11 @@ docker run --rm \
   -e EMAIL_PASSWORD="app-password" \
   -e NTFY_URL="https://ntfy.example.com/alerts" \
   -e NTFY_TOKEN="ntfy-token" \
-  mail2ntfy
+  ghcr.io/pklinkov/mail2ntfy:latest
 ```
 
 there is also an example [compose.yaml](compose.yaml)
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
