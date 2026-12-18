@@ -1,10 +1,11 @@
 FROM python:3-slim
 
-LABEL org.opencontainers.image.source="https://github.com/pklinkov/mail2ntfy"
+LABEL org.opencontainers.image.source="https://github.com/pklinkov/mail2ntfy" \
+      org.opencontainers.image.licenses="GPL-3.0-only"
 
 WORKDIR /app
 
-COPY mail2ntfy.py templates.yaml ./
+COPY mail2ntfy.py templates.yaml LICENSE ./
 
 RUN pip install --no-cache-dir requests PyYAML
 
