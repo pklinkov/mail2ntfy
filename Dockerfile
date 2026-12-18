@@ -5,7 +5,7 @@ LABEL org.opencontainers.image.source="https://github.com/pklinkov/mail2ntfy" \
 
 WORKDIR /app
 
-COPY mail2ntfy.py templates.yaml LICENSE ./
+COPY mail2ntfy.py LICENSE ./
 
 RUN pip install --no-cache-dir requests PyYAML
 

@@ -1,6 +1,8 @@
 services:
   mail2ntfy:
     image: ghcr.io/pklinkov/mail2ntfy:latest
+    volumes:
+      - ./templates.yaml:/app/templates.yaml:ro
     env_file:
       - .env
     restart: unless-stopped
