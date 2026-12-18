@@ -18,11 +18,28 @@ logger = logging.getLogger("mail2ntfy")
 
 
 def handle_shutdown(signum, frame):
+    """Log a shutdown signal and terminate the process successfully.
+
+    Args:
+        signum: Numeric signal received by the process.
+        frame: Current stack frame supplied by the signal handler.
+    """
     logger.info("Received %s, shutting down", signal.Signals(signum).name)
     sys.exit(0)
 
 
 def required_env(name):
+    """Return a required environment variable or terminate the process.
+
+    Args:
+        name: Name of the environment variable to read.
+
+    Returns:
+        The non-empty environment variable value.
+
+    Raises:
+        SystemExit: If the environment variable is missing or empty.
+    """
     value = os.environ.get(name)
     if not value:
         logger.error("Missing required environment variable: %s", name)
@@ -31,6 +48,18 @@ def required_env(name):
 
 
 def optional_positive_int_env(name, default):
+    """Read a positive integer environment variable.
+
+    Args:
+        name: Name of the environment variable to read.
+        default: Integer value used when the variable is not set.
+
+    Returns:
+        The parsed positive integer.
+
+    Raises:
+        SystemExit: If the value is not an integer or is not greater than zero.
+    """
     raw_value = os.environ.get(name, str(default))
     try:
         value = int(raw_value)
@@ -45,6 +74,17 @@ def optional_positive_int_env(name, default):
 
 
 def load_templates(path):
+    """Load and validate notification templates from a YAML file.
+
+    Args:
+        path: Path to the YAML template file.
+
+    Returns:
+        A list of tuples containing subject, compiled regex, and replacement.
+
+    Raises:
+        SystemExit: If the file cannot be read or contains invalid templates.
+    """
     templates = []
     try:
         config = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -138,6 +178,7 @@ while True:
                 NTFY_URL,
                 data=f"Alert: {body}".encode("utf-8"),
                 headers=headers,
+                timeout=10,
             )
             logger.info("Published ntfy alert")
 
